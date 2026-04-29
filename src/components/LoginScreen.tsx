@@ -77,22 +77,21 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
 
   return (
     <main className="relative min-h-full h-full w-full flex flex-col items-center justify-between font-sans">
-      <div className="absolute inset-0 w-full h-full z-0 bg-background">
+      <div className="absolute inset-0 w-full h-full z-0">
         <img 
-          className="w-full h-full object-cover opacity-60 mix-blend-overlay" 
-          alt="Vintage rustic barbershop interior" 
-          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2670&auto=format&fit=crop"
+          className="w-full h-full object-cover" 
+          alt="Vintage barbershop background" 
+          src="/assets/login-bg.jpg"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background z-10" />
-        <div className="absolute bottom-0 left-0 right-0 h-3/4 bg-gradient-to-t from-background to-transparent z-10" />
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
       </div>
 
       <div className="relative z-20 w-full max-w-md mx-auto mt-20 mb-auto flex flex-col items-center gap-4">
           <div className="flex flex-col items-center gap-2">
-            <span className="material-symbols-outlined text-outline text-5xl">content_cut</span>
+            <span className="material-symbols-outlined text-white/40 text-5xl">content_cut</span>
             <h1 
-              className="text-5xl font-black tracking-widest uppercase font-display text-center leading-tight mt-2"
-              style={{ WebkitTextStroke: '1px rgba(255,255,255,0.8)', color: 'transparent' }}
+              className="text-5xl font-black tracking-widest uppercase font-display text-center leading-tight mt-2 text-transparent"
+              style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.5)' }}
             >
               BARBER<br/>NOBRE
             </h1>
@@ -100,13 +99,16 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
       </div>
 
       <section className="relative z-20 w-full max-w-md mx-auto mt-auto sm:mb-lg pb-10 sm:pb-0">
-        <div className="bg-surface-container-high/60 backdrop-blur-xl border-t border-l border-inverse-surface/10 sm:border sm:rounded-[2rem] rounded-t-[2rem] p-6 sm:p-10 flex flex-col gap-6 shadow-[0_-8px_32px_rgba(0,0,0,0.4)]">
+        <div className="bg-white/5 backdrop-blur-2xl border-t border-l border-white/10 sm:border sm:rounded-[2rem] rounded-t-[2rem] p-6 sm:p-10 flex flex-col gap-6 shadow-2xl">
           <div className="text-center w-full mb-2">
-            <h2 className="font-display text-2xl font-semibold text-on-surface">
-              {isRegister ? 'Criar Conta' : 'Bem-vindo'}
+            <h2 
+              className="font-display text-3xl font-bold text-transparent tracking-tight"
+              style={{ WebkitTextStroke: '1px rgba(255,255,255,0.8)' }}
+            >
+              {isRegister ? 'CRIAR CONTA' : 'ACESSO'}
             </h2>
-            <p className="text-base text-on-surface-variant mt-1">
-              {isRegister ? 'Preencha os dados para se cadastrar' : 'Entre para acessar sua conta'}
+            <p className="text-sm font-medium text-white/50 mt-2 uppercase tracking-widest">
+              {isRegister ? 'Entre para a elite' : 'Sua reserva está pronta'}
             </p>
           </div>
 
@@ -126,9 +128,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
             {isRegister && (
               <>
                 <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-white transition-colors">person</span>
                   <input 
-                    className="w-full pl-12 pr-4 py-4 bg-surface-container-highest/50 border border-outline-variant/30 rounded-xl text-base text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-inner" 
+                    className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-base text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-all" 
                     placeholder="Nome Completo" 
                     type="text" 
                     value={fullName}
@@ -137,9 +139,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
                   />
                 </div>
                 <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">phone</span>
+                  <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-white transition-colors">phone</span>
                   <input 
-                    className="w-full pl-12 pr-4 py-4 bg-surface-container-highest/50 border border-outline-variant/30 rounded-xl text-base text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-inner" 
+                    className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-base text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-all" 
                     placeholder="Telefone" 
                     type="tel" 
                     value={phone}
@@ -151,9 +153,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
             )}
 
             <div className="relative group">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" size={20} />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-white transition-colors" size={20} />
               <input 
-                className="w-full pl-12 pr-4 py-4 bg-surface-container-highest/50 border border-outline-variant/30 rounded-xl text-base text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-inner" 
+                className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-base text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-all" 
                 placeholder="E-mail" 
                 type="email" 
                 value={email}
@@ -163,9 +165,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
             </div>
             
             <div className="relative group">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" size={20} />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-white transition-colors" size={20} />
               <input 
-                className="w-full pl-12 pr-12 py-4 bg-surface-container-highest/50 border border-outline-variant/30 rounded-xl text-base text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-inner" 
+                className="w-full pl-12 pr-12 py-4 bg-white/5 border border-white/10 rounded-xl text-base text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-all" 
                 placeholder="Senha" 
                 type={showPassword ? "text" : "password"} 
                 value={password}
@@ -173,7 +175,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
                 required
               />
               <button 
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors focus:outline-none flex items-center justify-center p-1" 
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors focus:outline-none flex items-center justify-center p-1" 
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
               >
@@ -189,7 +191,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
 
             <button 
               disabled={isLoading}
-              className="w-full mt-2 py-4 bg-gradient-to-r from-primary-container to-primary text-on-primary-container text-sm rounded-xl font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(138,128,255,0.2)] hover:shadow-[0_0_25px_rgba(138,128,255,0.4)] hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50" 
+              className="w-full mt-2 py-4 bg-white text-black text-sm rounded-xl font-bold uppercase tracking-widest shadow-xl hover:brightness-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50" 
               type="submit"
             >
               {isLoading ? (
