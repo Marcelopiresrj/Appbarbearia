@@ -367,7 +367,3 @@ export default function AdminScreen({ onNavigate }: Props) {
     </div>
   );
 }
-      </main>
-    </div>
-  );
-}

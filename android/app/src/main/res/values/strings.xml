@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Barber Nobre</string>
+    <string name="title_activity_main">Barber Nobre</string>
+    <string name="package_name">com.barbernobre.app</string>
+    <string name="custom_url_scheme">com.barbernobre.app</string>
+</resources>
